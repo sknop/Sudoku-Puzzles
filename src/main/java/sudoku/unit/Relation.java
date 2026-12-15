@@ -68,4 +68,7 @@ public abstract class Relation implements Constraint
     public Cell getSource() {
         return source;
     }
+    public Cell getTarget() { return target;}
+
+    public abstract Relation copyFor(Cell source, Cell target);
 }

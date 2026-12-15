@@ -58,6 +58,11 @@ public class LessThan extends Relation
     }
 
     @Override
+    public Relation copyFor(Cell source, Cell target) {
+        return new LessThan(source, target, maxValue);
+    }
+
+    @Override
     public MarkUp getNumbers() {
         MarkUp set = new MarkUp(maxValue);
 

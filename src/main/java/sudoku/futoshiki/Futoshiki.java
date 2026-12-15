@@ -715,13 +715,24 @@ public class Futoshiki extends Puzzle
 
         clone.rows = new ArrayList<>();
         clone.columns = new ArrayList<>();
-        clone.relations = relations;
+        clone.relations =  new HashMap<>();
 
         try {
             clone.linkCellsToConstraints(maxValue);
         } catch (AddCellException e) {
             System.err.println("Should never happen:" + e);
         }
+
+        // Rebuild every relation against the clone's own cells.
+        // The map holds each direction (forward and back) as its own entry,
+        // so one Relation per entry, attached to its source cell, mirrors the original.
+        relations.forEach((tuple, relation) -> {
+            Cell source = clone.getCells().get(relation.getSource().getLocation());
+            Cell target = clone.getCells().get(relation.getTarget().getLocation());
+            Relation copy = relation.copyFor(source, target);
+            source.addConstraint(copy);
+            clone.relations.put(tuple, copy);       // Tuple holds immutable Points (record), safe to share
+        });
 
         copyCellContentToClone(clone);
 

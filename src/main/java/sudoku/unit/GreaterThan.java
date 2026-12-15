@@ -49,6 +49,11 @@ public class GreaterThan extends Relation
     }
 
     @Override
+    public Relation copyFor(Cell source, Cell target) {
+        return new GreaterThan(source, target, maxValue);
+    }
+
+    @Override
     public void update(int oldValue, int newValue) throws CellContentException {
         if (newValue != 0) {
             if (! (newValue > getMinValue()) ) {

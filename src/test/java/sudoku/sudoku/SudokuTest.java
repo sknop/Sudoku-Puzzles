@@ -166,21 +166,35 @@ public class SudokuTest
 		Sudoku clonedSudoku = sudoku.clone();
 		try {
 			for (Map.Entry<Point, Cell> entry : sudoku.getCells().entrySet()) {
-				assertTrue(clonedSudoku.getCells().containsKey(entry.getKey()), "Key not found");
-				assertNotSame(clonedSudoku.getCells().get(entry.getKey()), entry.getValue(), "Cells not cloned");
-				assertEquals(clonedSudoku.getCells().get(entry.getKey()).getValue(), entry.getValue().getValue(), "Cells not the same");
-				assertEquals(clonedSudoku.isSolved(), sudoku.isSolved());
-				assertEquals(clonedSudoku.getTotalFilledCells(), sudoku.getTotalFilledCells());
-				assertEquals(clonedSudoku.getTotalPossibleValues(), sudoku.getTotalPossibleValues());
-
-				clonedSudoku.solveBruteForce();
-				sudoku.solveBruteForce();
-
-				assertEquals(clonedSudoku.getTries(), sudoku.getTries());
+				Cell clonedCell = clonedSudoku.getCells().get(entry.getKey());
+				assertNotNull(clonedCell, "Key not found");
+				assertNotSame(entry.getValue(), clonedCell, "Cells not cloned");
+				assertEquals(entry.getValue().getValue(), clonedCell.getValue(), "Cells not the same");
 			}
+
+			assertEquals(sudoku.isSolved(), clonedSudoku.isSolved(), "Not same state after cloning");
+			assertEquals(sudoku.getTotalFilledCells(), clonedSudoku.getTotalFilledCells(), "Total filled cells not cloned");
+			assertEquals(sudoku.getTotalPossibleValues(), clonedSudoku.getTotalPossibleValues(), "Total possible values not cloned");
+			assertEquals(sudoku.isUnique(), clonedSudoku.isUnique(), "Uniqueness differs after cloning");
+
+			assertTrue(sudoku.solveBruteForce(), "Original not solvable");
+			assertTrue(clonedSudoku.solveBruteForce(), "Clone not solvable");
+			assertEquals(sudoku.getTries(), clonedSudoku.getTries(), "Tries not the same");
 		}
 		catch (Exception e) {
 			fail("Do not expect exception here " + e);
 		}
+	}
+
+	@Test
+	public void testCloneIsIndependent() {
+		sudoku.createRandomPuzzle();
+		String before = sudoku.toCLIString();
+
+		Sudoku clonedSudoku = sudoku.clone();
+		assertEquals(before, clonedSudoku.toCLIString(), "Clone does not match original");
+
+		clonedSudoku.reset();
+		assertEquals(before, sudoku.toCLIString(), "Resetting the clone changed the original");
 	}
 }
