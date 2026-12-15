@@ -26,11 +26,9 @@
 package sudoku.unit;
 
 import sudoku.Cell;
-import sudoku.exceptions.AddCellException;
 import sudoku.exceptions.CellContentException;
 
 import java.util.ArrayList;
-import java.util.BitSet;
 import java.util.List;
 
 public abstract class Relation implements Constraint

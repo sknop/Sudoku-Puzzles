@@ -29,8 +29,6 @@ import sudoku.Cell;
 import sudoku.MarkUp;
 import sudoku.exceptions.CellContentException;
 
-import java.util.BitSet;
-
 public class LessThan extends Relation
 {
     public LessThan(Cell source, Cell target, int maxValue) {

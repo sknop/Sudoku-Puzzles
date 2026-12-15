@@ -29,7 +29,6 @@ import sudoku.Cell;
 import sudoku.MarkUp;
 import sudoku.exceptions.CellContentException;
 
-import java.util.BitSet;
 
 public class GreaterThan extends Relation
 {
