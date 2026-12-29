@@ -1,10 +1,5 @@
 package sudoku;
 
-import net.sourceforge.argparse4j.ArgumentParserBuilder;
-import net.sourceforge.argparse4j.ArgumentParsers;
-import net.sourceforge.argparse4j.impl.Arguments;
-import net.sourceforge.argparse4j.inf.ArgumentParser;
-import net.sourceforge.argparse4j.inf.ArgumentParserException;
 import net.sourceforge.argparse4j.inf.Namespace;
 import sudoku.exceptions.CellContentException;
 import sudoku.exceptions.IllegalCellPositionException;
@@ -30,10 +25,10 @@ public class CLI implements Runnable
     private Map<String, Runnable> commands = new HashMap<>();
 
     private static Map<String, Supplier<Puzzle>> puzzles = new HashMap<>();
-    private static final String SUDOKU = "Sudoku";
-    private static final String SAMURAI = "Samurai";
-    private static final String SUPER = "Super";
-    private static final String FUTOSHIKI = "Futoshiki";
+    static final String SUDOKU = "Sudoku";
+    static final String SAMURAI = "Samurai";
+    static final String SUPER = "Super";
+    static final String FUTOSHIKI = "Futoshiki";
 
     private static Map<String, Function<Integer, Puzzle>> parameterizedPuzzles = new HashMap<>();
 
@@ -248,33 +243,7 @@ public class CLI implements Runnable
     }
 
     public static void main(String[] args) {
-        ArgumentParserBuilder builder = ArgumentParsers.newFor("CLI").addHelp(true);
-
-        ArgumentParser parser = builder.build();
-        parser.addArgument("-i", "--input")
-                .help("Input file, if not set, create empty puzzle");
-        parser.addArgument("-p", "--puzzle")
-                .required(true)
-                .help("Puzzle, can be " + String.join(",", puzzles.keySet()))
-                .choices(puzzles.keySet());
-        parser.addArgument("-s", "--size")
-                .help("Optional size of the puzzle")
-                .type(Integer.class)
-                .choices(Arguments.range(2,16));
-
-        try {
-            Namespace options = parser.parseArgs(args);
-
-            CLI cli = new CLI(options);
-
-            cli.run();
-        } catch (ArgumentParserException e) {
-            System.err.println(e.getMessage());
-            System.err.println();
-            System.err.println(parser.formatHelp());
-        } catch (IOException | IllegalFileFormatException | CellContentException e) {
-            System.err.println("Error " + e);
-        }
+        StartPuzzle.main(args.length == 0 ? new String[]{"--help"} : args);
     }
 
 }
