@@ -3,6 +3,24 @@ Sudoku-Puzzles
 
 Java Framework to create and play Sudoku-like Puzzles
 
+Build and run
+=============
+
+With JDK 25 and Maven installed, run `mvn clean package` from the project
+directory. Start the JAR with dependencies to choose a puzzle in Swing:
+
+    java -jar target/Sudoku-2.0-jar-with-dependencies.jar
+
+To start a puzzle directly, choose `--cli` (the default) or `--swing` and
+one of `--sudoku`, `--samurai`, `--super` or `--futoshiki`.
+
+    java -jar target/Sudoku-2.0-jar-with-dependencies.jar --cli --sudoku -i examples/11336.sudoku
+    java -jar target/Sudoku-2.0-jar-with-dependencies.jar --swing --samurai
+    java -jar target/Sudoku-2.0-jar-with-dependencies.jar --cli --futoshiki --size 6
+
+Both modes accept `-i` or `--input` to load a file. The original `-p Sudoku`
+syntax also works. Use `--help` to see all options.
+
 Sudoku
 ======
 
@@ -58,12 +76,4 @@ Futoshiki
 A new kind of puzzle with less-than/greate/than relations between cells.
 Full command-line interface with import and export. Sizes from 2..16 are supported, default is 5.
 Creating puzzles supported, time to create a larger puzzle exponential with size.
-No Swing GUI yet.
-
-
-Requirements
-============
-
-JDK 1.8 
-argparse4j 0.6.0
-junit 4.11 (for test cases)
+In Swing, use the size selector to change the grid size.
